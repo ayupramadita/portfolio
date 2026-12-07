@@ -72,6 +72,13 @@ test scope, what I did, screens, highlights, tools, next-case navigation.
   points (data.js orders them first) with a small "Show All" / "Show Less"
   toggle for the rest (owner request; extra points carry `hidden`, so the page
   stays complete without JS).
+- Anchor URLs (`…/#about`, `…/#skills`, `…/#work`, `…/#experience`, `…/#contact`)
+  work for sharing: on load, main.js re-scrolls to the hash after rendering (the
+  browser's own jump happens before JS fills the sections), again when web fonts
+  arrive, and once more after the skills accordion's initial expansion settles -
+  all instant, so the link always opens at the section, just under the sticky nav
+  (`scroll-padding-top`). Below the fold the last section simply clamps at page
+  bottom.
 - Tool chips (home + case pages) lift 2px on hover, turning white with an emerald
   ring - same hover family as the cards, without the old alternating tilt (owner
   disliked it); pointer devices only. On case pages the tool list reuses this chip

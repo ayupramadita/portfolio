@@ -223,6 +223,37 @@
     return "<li><span class='learn__area'>" + esc(l.area) + "</span><p>" + esc(l.text) + "</p></li>";
   }).join(""));
 
+  /* Anchor links (…/#work, …/#contact) must survive JS rendering: the browser
+     jumps to the hash before the sections are filled in, so re-scroll once the
+     content is in place - and again when web fonts arrive (they reflow the page
+     after `load`). The skills accordion's first group also expands with a CSS
+     transition right after init, shifting everything below it - so re-land once
+     that transition settles (with a timeout fallback for reduced motion, where
+     transitions never fire). Jumps are instant so they never animate over
+     each other. */
+  (function () {
+    if (!location.hash) return;
+    var jump = function () {
+      var t = document.querySelector(location.hash);
+      if (t) t.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+    jump();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(jump);
+    window.addEventListener("load", function () {
+      jump();
+      var done = false;
+      var settle = function () { if (!done) { done = true; jump(); } };
+      var body = document.querySelector("#skillGroups .acc__body");
+      if (body) body.addEventListener("transitionend", function h(e) {
+        if (e.propertyName === "max-height") {
+          body.removeEventListener("transitionend", h);
+          settle();
+        }
+      });
+      setTimeout(settle, 800);
+    });
+  })();
+
   /* Specimen portrait: the photo frame leans gently toward the cursor. Decorative;
      skipped for reduced motion. */
   (function () {
