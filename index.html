@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Ayu Pramadita Dewi · QA Analyst &amp; Business Analyst</title>
+  <meta name="description" content="Ayu Pramadita Dewi, Quality Assurance Analyst, Business Analyst and Project Manager in Jakarta. Manual and automated testing, BRD/FSD, UAT, and delivery coordination across 11 products and projects." />
+  <meta name="theme-color" content="#0e7c66" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="#top" class="nav__logo" aria-label="Ayu Pramadita, back to top">Ayu<span aria-hidden="true">.</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Sections">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav__cv" data-cv target="_blank" rel="noopener">CV (PDF)</a>
+      <button class="nav__menu" id="burger" type="button" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+        <span id="burgerLabel">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-error" id="appError" role="alert" hidden>
+    <div class="wrap">
+      <strong>This page couldn't load its content.</strong>
+      Refresh the page. If it keeps happening, email
+      <a href="mailto:ayupramaditadewi@gmail.com">ayupramaditadewi@gmail.com</a>.
+    </div>
+  </div>
+
+  <noscript>
+    <div class="app-error"><div class="wrap">
+      <strong>This portfolio needs JavaScript to show its content.</strong>
+      You can still <a href="assets/Ayu_Pramadita_Dewi-CV.pdf">download the CV (PDF)</a>.
+    </div></div>
+  </noscript>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="wrap hero__inner">
+        <div class="hero__text">
+          <p class="kicker" id="heroKicker"></p>
+          <h1 id="heroTitle">Hi, I'm<br /><span class="hero__name" data-bind="name"></span></h1>
+          <p class="hero__role" data-bind="role"></p>
+          <p class="hero__lede" data-bind="tagline"></p>
+          <div class="hero__actions">
+            <a href="#contact" class="btn btn--solid">Get in touch</a>
+            <a href="#work" class="btn btn--line">See my work</a>
+            <a class="btn btn--line" data-cv target="_blank" rel="noopener">Download CV (PDF)</a>
+          </div>
+          <dl class="stats" id="stats"></dl>
+        </div>
+
+        <div class="hero__panel">
+          <div class="specimen-area">
+            <div class="specimen" id="specimen">
+              <span class="specimen__corners" aria-hidden="true"></span>
+              <span class="specimen__ring" aria-hidden="true"></span>
+              <div class="specimen__float">
+                <span class="specimen__arch">
+                  <img class="specimen__photo" src="assets/img/ayu-portrait.webp" alt="Portrait of Ayu Pramadita Dewi" width="744" height="864" draggable="false" />
+                </span>
+              </div>
+              <span class="specimen__scan" aria-hidden="true"></span>
+              <span class="qachip qachip--1" aria-hidden="true">✓ UAT passed</span>
+              <span class="qachip qachip--2" aria-hidden="true">✓ bug caught</span>
+              <span class="qachip qachip--3" aria-hidden="true">✓ shipped</span>
+            </div>
+            <p class="specimen__label" aria-hidden="true">specimen · qa-01 · all checks passed</p>
+          </div>
+          <!-- Decorative regression-run card; the interaction is illustrative, not a real metric. -->
+          <div class="run run--hero" data-run="regression" aria-label="Illustrative regression test run">
+            <div class="run__head">
+              <span class="run__dot"></span><span class="run__dot"></span><span class="run__dot"></span>
+              <span class="run__title">qa · regression-suite</span>
+            </div>
+            <ol class="run__rows" data-rows></ol>
+            <div class="run__bar" aria-hidden="true"><span data-bar></span></div>
+            <div class="run__foot">
+              <span data-status class="run__status">queued…</span>
+              <button type="button" class="run__rerun" data-rerun>Rerun</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about" aria-labelledby="aboutTitle">
+      <div class="wrap about">
+        <div>
+          <p class="kicker">About</p>
+          <h2 class="title" id="aboutTitle">Bridging Business, Technology &amp; Quality</h2>
+          <div class="about__text" id="aboutText"><p class="state">Loading profile…</p></div>
+        </div>
+        <aside class="about__side">
+          <ul class="pillars" id="pillars" aria-label="What I do"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section section--tint" id="skills" aria-labelledby="skillsTitle">
+      <div class="wrap">
+        <p class="kicker">Skills &amp; tools</p>
+        <h2 class="title" id="skillsTitle">What I work with</h2>
+        <p class="hint">Click a skill group to expand the details <span aria-hidden="true">↓</span></p>
+        <ul class="accordion" id="skillGroups"></ul>
+        <div class="toolsrow">
+          <h3 class="subtitle">Tools</h3>
+          <ul class="chips" id="tools"></ul>
+        </div>
+        <div class="toolsrow">
+          <h3 class="subtitle">Certifications</h3>
+          <ul class="certs" id="certs"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work" aria-labelledby="workTitle">
+      <div class="wrap">
+        <p class="kicker">Selected work</p>
+        <h2 class="title" id="workTitle">Products &amp; projects</h2>
+        <p class="intro">Eleven things I've tested, analyzed, or delivered. Open any card for the full case study.</p>
+        <div class="filters" id="filters" role="group" aria-label="Filter work">
+          <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-filter="Product" aria-pressed="false">Products</button>
+          <button type="button" class="filter" data-filter="Project" aria-pressed="false">Projects</button>
+        </div>
+        <ul class="cards" id="cards"></ul>
+        <p class="work-more" id="workMore" hidden></p>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section--tint" id="experience" aria-labelledby="expTitle">
+      <div class="wrap exp">
+        <div class="exp__side">
+          <p class="kicker">Experience</p>
+          <h2 class="title" id="expTitle">Work history</h2>
+          <div class="edu">
+            <h3 class="subtitle">Education</h3>
+            <ul id="edu"></ul>
+          </div>
+        </div>
+        <ol class="timeline" id="timeline"></ol>
+      </div>
+    </section>
+
+    <!-- LEARNING -->
+    <section class="section" id="learning" aria-labelledby="learnTitle">
+      <div class="wrap">
+        <p class="kicker">Currently learning</p>
+        <h2 class="title" id="learnTitle">Where I'm heading next</h2>
+        <ul class="learn" id="learn"></ul>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact" aria-labelledby="contactTitle">
+      <div class="wrap">
+        <p class="kicker kicker--light">Contact</p>
+        <h2 class="title title--light" id="contactTitle">Let's make your next release boringly stable.</h2>
+        <div class="contact__cards" id="contactCards"></div>
+        <p class="contact__meta">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+          <span data-bind="location"></span>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Ayu Pramadita Dewi</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js" defer></script>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>

@@ -1,17 +1,33 @@
-# Notion website template
+# ayu-portfolio
 
-Make a website using Notion, GitHub Pages and Loconotion in just 5 steps.
+Portfolio website for Ayu Pramadita Dewi - Quality Assurance Analyst, Business Analyst,
+and Project Manager. Single-page home with one case study page per product/project.
 
-1. Fork this repo or press [use this template button](https://github.com/timovv/notion-website-template/generate).
-1. Create a Notion page to be your website. This can have subpages, databases, anything supported by [Loconotion](https://github.com/leoncvlt/loconotion).
-1. Share your Notion page publicly, and update `site.toml` in your repo to point to it.
-1. Run the `Publish Notion website to GitHub Pages` action under the Actions tab of your repo.
-1. Update your repo's `Pages` settings to use the `gh-pages` branch, hit save, and voila!
+Built by hand with vanilla HTML, CSS, and JS. No frameworks, no build step.
+Content lives in `assets/data.js`; `assets/main.js` and `assets/case.js` render it.
 
-To resync the website, simply run the GitHub action again. `site.toml` can be updated to use any of the settings specified in the [Loconotion README](https://github.com/leoncvlt/loconotion/blob/master/README.md).
+## Run locally
 
-## Acknowledgements
+```bash
+python -m http.server 8080
+# open http://localhost:8080
+```
 
-Thanks to:
-- @leoncvt for creating the Loconotion script
-- @X1011 for the original script used to deploy the website to GitHub pages
+## Deploy (GitHub Pages)
+
+1. Create a repo named `ayu-portfolio` (or any name) and push this folder.
+2. Settings → Pages → Deploy from branch → `main` / `(root)`.
+3. Site is live at `https://<username>.github.io/ayu-portfolio/`.
+
+## Editing content
+
+- **Text, stats, skills, experience, case studies:** edit `assets/data.js`.
+- **Structure or styling:** `index.html` / `assets/styles.css`.
+- **Case page shells:** regenerate with `python tools/gen_cases.py` after changing
+  the page list (titles/descriptions come from that script).
+
+## Sources
+
+All content is sourced from the Notion portfolio export and the CV PDF
+(`assets/Ayu_Pramadita_Dewi-CV.pdf`). Nothing is invented; project periods are
+left blank where the sources don't state them.

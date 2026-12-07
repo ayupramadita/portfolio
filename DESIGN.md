@@ -1,0 +1,100 @@
+# Design direction
+
+## Design Read
+
+A personal portfolio for recruiters and hiring managers in Indonesian tech, presenting
+Ayu as someone who bridges business and technology - business analysis, quality
+assurance, and project management combined (owner-written hero statement; the About
+title is "Bridging Business, Technology & Quality"). The QA identity is carried by the
+motifs. Light and warm, in contrast to the dark-blue "spec sheet" style common in
+engineer portfolios.
+
+- Tone: precise, evidence-first. The QA identity shows up in motifs (checkmarks,
+  mono labels, a running test report) rather than in dashboards of fake metrics.
+- ENERGY 2: confident hero with a personal QA-specimen portrait and a compact
+  regression-run card; calm content below.
+- RHYTHM 2: one section system; each section composed for its content.
+- MOTION 2: playful interactions (the specimen portrait and the QA run card in
+  the hero) plus state transitions.
+  No scroll-reveal. `prefers-reduced-motion` shows the finished state.
+
+## Decisions and why
+
+| Decision | Reason |
+| --- | --- |
+| Warm paper `#faf6f0` + emerald `#0e7c66` | Differentiates from typical navy/blue dev portfolios; green reads "passed", amber reads "in progress/warning" - a QA-native palette. |
+| Space Grotesk headings, Poppins body, JetBrains Mono labels | Display font gives structure personality; mono is the QA paper-trail voice (chips, periods, kickers). Poppins replaces Inter (owner preference). |
+| Hero right panel = QA specimen portrait (framed photo inside corner brackets) + a compact regression-suite run card | The photo is the personal hook; its QA-frame treatment (corner brackets, ring, scan line, chips) keeps the QA identity, and the 6-row run is the signature QA animation. Owner preference: one run card, in the hero only (the earlier copy in About was removed). |
+| Works as filterable cards (All / Products / Projects) | 11 items is too many for a flat list; the split mirrors how recruiters think (products vs client projects). |
+| Thin case pages + `data.js` | Every case study shares one renderer (`case.js`), so content edits never touch layout code. |
+| Facts only from Notion export + CV | No invented metrics or periods. Project periods left blank where the sources don't state them. |
+| Monogram favicon (`assets/favicon.svg`) | A white "A" on an emerald tile whose counter is a person (head and shoulders), after the idea of the logo favicon on rakeshks2k.github.io. Still legible at 16px and in the site palette. Every page links the SVG, a 32px PNG fallback (`favicon-32.png`), and an Apple touch icon (`apple-touch-icon.png`). |
+| Work card option `fit: "contain"` | Wide screenshots (the Galaxy portal is about 2.14:1) would lose both sides to the 16:9 crop. Contain shows the whole image on a white tile, bottom-aligned so it sits below the kind chip. |
+| Case screens slider (`slider: true` on a page with two or more images) | Several screenshots of one product read better as a timed slideshow than as cropped tiles. Opt-in, so pages that already work as a grid of figures keep it. |
+| Case prose runs full container width | Owner request: the old 72-character measure left a lot of empty paper to the right of the description at desktop width. |
+
+## Structure
+
+`index.html` - hero (stats, QA specimen portrait + regression run) → about (intro
++ role pillars) → skills accordion
+(single-open, with a click hint) + tools/certs → work grid (filter) → experience
+(sticky intro/education column + timeline) → learning → contact.
+
+`<id>.html` for each of the 11 works - case study: header, meta grid, context,
+test scope, what I did, screens, highlights, tools, next-case navigation.
+
+## Interaction notes
+
+- Hero stats count up when scrolled into view (ease-out, ~1.3s; the "+" suffix is
+  preserved). Instant final values for `prefers-reduced-motion` users. Three stats,
+  kept inside the text column under the actions (owner preference, reverted from a
+  brief full-width band).
+- QA run card (hero, 6-row regression-suite) checks rows off one by one; it
+  plays once when scrolled into view and replays from its Rerun button. The
+  engine supports one card per `.run[data-run]`, so another card can be added
+  with the markup and a suite. `prefers-reduced-motion` users get the finished
+  state immediately. The card is compact and spans the full panel width; both
+  hero columns are top-aligned so photo + card fit above the fold on a
+  ~600px-tall viewport.
+- Hero specimen: the pas-foto's red background is chroma-keyed and replaced with
+  a mint studio backdrop (assets/img/ayu-portrait.webp), so the portrait fills
+  its white-matte arch frame edge to edge with no empty space at the sides
+  (owner request). The frame sits inside test-chart corner brackets with a
+  slowly rotating dashed ring behind it. A scan line sweeps down periodically,
+  three QA chips ("✓ UAT passed", "✓ bug caught", "✓ shipped") bob on offset
+  phases, the whole group floats, and the frame leans gently toward the cursor
+  on hover (pointer-only). All motion is disabled for `prefers-reduced-motion`.
+  Kept deliberately small (frame about 230px tall, owner preference: "not too
+  big") so the run card below it stays visible on short laptop screens.
+- Experience: the left column (heading + education) is sticky (top: 90px) while
+  the job timeline scrolls, so context stays visible without repeating it; the
+  column returns to normal flow below 961px. Each job shows its three lead
+  points (data.js orders them first) with a small "Show All" / "Show Less"
+  toggle for the rest (owner request; extra points carry `hidden`, so the page
+  stays complete without JS).
+- Tool chips (home + case pages) lift 2px on hover, turning white with an emerald
+  ring - same hover family as the cards, without the old alternating tilt (owner
+  disliked it); pointer devices only. On case pages the tool list reuses this chip
+  style too (`.case-tools` is excluded from the generic checklist styling), so
+  tools read as compact chips with no check marks.
+- Skills: one group open at a time (clicking a header auto-collapses the previous
+  one), owner preference. Chevron + item count signal expandability; the first
+  group starts open. Keyboard and screen-reader accessible (button + aria-expanded
+  + labelled region).
+- All card components (accordion, pillars, learning) lift on hover with an emerald
+  ring, after the expertise-card treatment on rakeshks2k.github.io. Hover styles
+  are gated behind `@media (hover: hover)` so touch devices get no sticky states.
+- Work grid: 3 cards per row on desktop (2 at tablet, 1 on mobile), 16:9 media.
+  Client projects without screenshots show the client's official logo centered on
+  a white tile (`logo` field in data.js, files under assets/img/logos/). Logos are
+  trademarks of the respective companies, sourced from their official sites. A wide
+  screenshot can opt out of the crop with `fit: "contain"`.
+- Case screens slider (Galaxy): cross-fades between the page's images and advances
+  every 5 seconds while in view; the active dot fills over the interval, so the
+  timing of the next change is visible. It pauses on hover, while a control has
+  focus, in a hidden tab, off-screen, and from its pause/play button (WCAG 2.2.2);
+  a manual change restarts the interval. With `prefers-reduced-motion` there is no
+  auto-advance, changes are instant, and the button is hidden.
+- Contact: icon cards (email / phone / WhatsApp / LinkedIn) with inline Bootstrap
+  Icons SVGs, Rakesh-style icon-box layout on the dark contact section. WhatsApp
+  points to wa.me with the same number as the phone field.
