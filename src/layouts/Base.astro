@@ -1,0 +1,84 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../site.config';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const current = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const initials = site.name
+  .split(' ')
+  .map((part) => part[0])
+  .slice(0, 2)
+  .join('');
+
+const isActive = (href: string) => {
+  const target = url(href).replace(/\/+$/, '') || '/';
+  if (target === url('/').replace(/\/+$/, '')) return current === target;
+  return current === target || current.startsWith(`${target}/`);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="header">
+      <div class="container header__inner">
+        <a class="brand" href={url('/')}>
+          <span class="brand__mark">{initials}</span>
+          <span class="brand__name">{site.name}</span>
+        </a>
+
+        <nav class="nav" aria-label="Navigasi utama">
+          {
+            nav.map((item) => (
+              <a href={url(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="container">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>© {new Date().getFullYear()} {site.name}</span>
+        <div class="footer__links">
+          {site.socials.map((social) => <a href={social.href}>{social.label}</a>)}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

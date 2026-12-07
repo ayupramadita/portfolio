@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site } from '../site.config';
+import { url } from '../lib/url';
+import { getCollection } from 'astro:content';
+
+const published = await getCollection('projects', ({ data }) => !data.draft);
+const sorted = published.sort(
+  (a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0),
+);
+
+const featured = sorted.filter((p) => p.data.featured);
+const showcase = (featured.length ? featured : sorted).slice(0, site.featuredCount);
+---
+
+<Base>
+  <section class="hero">
+    <span class="eyebrow">
+      <span class="eyebrow__dot"></span>
+      {site.role} · {site.location}
+    </span>
+
+    <h1>{site.headline}</h1>
+    <p>{site.intro}</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href={url('/projects')}>Lihat portfolio</a>
+      <a class="btn" href={url('/about')}>Tentang saya</a>
+      <a class="btn" href={`mailto:${site.email}`}>Hubungi</a>
+    </div>
+  </section>
+
+  {
+    showcase.length > 0 && (
+      <section class="section">
+        <div class="section__head">
+          <h2 class="section__title">Project pilihan</h2>
+          <a class="section__link" href={url('/projects')}>
+            Semua project ({published.length}) →
+          </a>
+        </div>
+
+        <div class="grid">
+          {showcase.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section">
+    <div class="section__head">
+      <h2 class="section__title">Fokus kerja</h2>
+    </div>
+
+    <div class="grid">
+      <article class="card card--flat">
+        <div class="card__body">
+          <h3 class="card__title">E2E Automation</h3>
+          <p class="card__desc">
+            Playwright & Pytest test suite, Page Object Model, fixture data, dan laporan hasil
+            otomatis.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--flat">
+        <div class="card__body">
+          <h3 class="card__title">API Testing</h3>
+          <p class="card__desc">
+            Kontrak API, skenario negatif, otorisasi per role, dan validasi data lintas service.
+          </p>
+        </div>
+      </article>
+
+      <article class="card card--flat">
+        <div class="card__body">
+          <h3 class="card__title">QA Documentation</h3>
+          <p class="card__desc">
+            Test plan, matriks izin, regression checklist, dan catatan rilis yang bisa dipakai
+            tim.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .card--flat {
+    background: transparent;
+    border-style: dashed;
+  }
+  .card--flat:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
+  }
+</style>

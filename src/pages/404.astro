@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+
+<Base title="Halaman tidak ditemukan" description="404 — halaman tidak ditemukan.">
+  <div class="empty" style="margin-top:48px">
+    <h1 style="font-size:3rem;margin:0 0 8px">404</h1>
+    <p>Halaman ini tidak ada atau sudah dipindahkan.</p>
+    <p style="margin-top:16px">
+      <a class="btn" href={url('/')}>Kembali ke home</a>
+    </p>
+  </div>
+</Base>

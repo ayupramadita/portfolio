@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+
+const skills = [
+  { group: 'Automation', items: ['Playwright', 'Pytest', 'Appium', 'Postman', 'Newman'] },
+  { group: 'Quality Process', items: ['Test plan', 'Regression suite', 'Permission matrix', 'Bug triage'] },
+  { group: 'Engineering', items: ['Python', 'TypeScript', 'Git', 'CI/CD', 'Docker'] },
+  { group: 'Documentation', items: ['Test case', 'Release notes', 'Risk assessment'] },
+];
+---
+
+<Base title={`About — ${site.name}`} description={`Tentang ${site.name}, ${site.role}.`}>
+  <header class="page-head">
+    <h1>Tentang saya</h1>
+    <p>{site.role} · {site.location}</p>
+  </header>
+
+  <div class="article">
+    <div class="prose">
+      <p>
+        Saya bekerja di persimpangan antara produk dan rekayasa: memastikan fitur benar-benar
+        berjalan sesuai spesifikasi, menemukan masalah sebelum pengguna menemukannya, dan
+        membuat proses pengujian yang bisa diulang oleh siapa pun di tim.
+      </p>
+
+      <p>
+        Fokus utama saya adalah otomatisasi pengujian end-to-end untuk aplikasi web dan mobile,
+        serta dokumentasi kualitas yang jelas — dari matriks izin pengguna sampai checklist
+        regresi sebelum rilis.
+      </p>
+
+      <h2>Keahlian</h2>
+    </div>
+
+    <div class="grid" style="margin-top:24px">
+      {
+        skills.map((skill) => (
+          <article class="card card--flat">
+            <div class="card__body">
+              <h3 class="card__title">{skill.group}</h3>
+              <ul class="tags">
+                {skill.items.map((item) => (
+                  <li class="tag">{item}</li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="prose" style="margin-top:40px">
+      <h2>Kontak</h2>
+      <p>
+        Terbuka untuk diskusi seputar QA, otomatisasi, atau peluang kerja.
+        Kirim email ke <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .card--flat {
+    background: transparent;
+    border-style: dashed;
+  }
+  .card--flat:hover {
+    transform: none;
+    box-shadow: none;
+  }
+</style>

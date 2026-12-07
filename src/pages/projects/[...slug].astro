@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+import { site } from '../../site.config';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content, headings } = await render(project);
+const { title, description, tags, cover, date, role, client, link, linkLabel } = project.data;
+
+const coverSrc = cover ? url(`/${cover.replace(/^\/+/, '')}`) : null;
+const dateLabel = date
+  ? date.toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })
+  : null;
+---
+
+<Base title={`${title} — ${site.name}`} description={description}>
+  <article class="article">
+    <a class="back-link" href={url('/projects')}>← Semua project</a>
+
+    <header class="article__header">
+      <div class="card__meta">
+        {dateLabel && <span>{dateLabel}</span>}
+        {role && <span>· {role}</span>}
+        {client && <span>· {client}</span>}
+      </div>
+
+      <h1>{title}</h1>
+      {description && <p class="article__lede">{description}</p>}
+
+      {
+        tags.length > 0 && (
+          <ul class="tags">
+            {tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        link && (
+          <p style="margin-top:16px">
+            <a class="btn" href={link} target="_blank" rel="noopener noreferrer">
+              {linkLabel} ↗
+            </a>
+          </p>
+        )
+      }
+    </header>
+
+    {
+      coverSrc && (
+        <figure class="article__cover">
+          <img src={coverSrc} alt="" />
+        </figure>
+      )
+    }
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>
