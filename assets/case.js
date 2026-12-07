@@ -17,23 +17,27 @@
   /* Nav + footer behaviour that main.js handles on the home page: CV link
      target, mobile menu, copyright year. */
   document.querySelectorAll("[data-cv]").forEach(function (a) { a.href = D.meta.cv; });
+  /* The floating nav capsule turns more solid once the page scrolls (main.js
+     does the same on the home page). */
+  var nav = document.querySelector(".nav");
+  if (nav) {
+    var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 24); };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
   var burger = document.getElementById("burger"), links = document.getElementById("navLinks");
   if (burger && links) {
-    burger.addEventListener("click", function () {
-      var open = links.classList.toggle("is-open");
+    // Icon-only button: its accessible name follows the open state (as in main.js).
+    var setMenu = function (open) {
+      links.classList.toggle("is-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      var label = document.getElementById("burgerLabel");
-      if (label) label.textContent = open ? "Close" : "Menu";
-    });
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    burger.addEventListener("click", function () { setMenu(!links.classList.contains("is-open")); });
     links.addEventListener("click", function (ev) {
-      if (ev.target.tagName === "A") {
-        links.classList.remove("is-open");
-        burger.setAttribute("aria-expanded", "false");
-        var label = document.getElementById("burgerLabel");
-        if (label) label.textContent = "Menu";
-      }
+      if (ev.target.tagName === "A") setMenu(false);
     });
   }
 

@@ -74,6 +74,42 @@ test scope, what I did, screens, highlights, tools, next-case navigation.
   points (data.js orders them first) with a small "Show All" / "Show Less"
   toggle for the rest (owner request; extra points carry `hidden`, so the page
   stays complete without JS).
+- Nav: a floating capsule instead of a full-width bar - owner asked for a new navbar
+  model, then for its width to match the page content. It is exactly as wide as the
+  content column (`.wrap` minus its 22px padding, so 1056px at most) and is laid out
+  as three grid columns: nickname "Dita." left, section links centred, a solid CV
+  button right. The capsule is in the site's dark tone (`--dark`, slightly
+  translucent with the page blurred through; owner asked for a darker navbar),
+  with light text and the mint accent (`#9fe3d2`) for the nickname dot, the
+  active link and keyboard focus; the CV button stays solid emerald. Its corners
+  use the 12px radius (`--r-md`; owner: the full pill was too rounded) and the
+  link highlight, CV button and menu button inside use the 8px radius. The sticky
+  header behind it is transparent and click-through; the capsule turns more solid
+  once the page scrolls (`.is-scrolled`, set from main.js and case.js). On the
+  home page the link of the section in view is marked with `aria-current`
+  (scroll-spy). On phones the capsule spans the screen (12px margins), keeps the
+  CV button, and the menu opens as a solid dark card as wide as the capsule
+  (solid on purpose: a backdrop blur inside the capsule's own blur cannot see
+  the page; and no `justify-self` on `.nav__links`, which would shrink that
+  absolutely-positioned card to its text). case.js also wires the CV link and
+  the mobile menu, which previously only worked on the home page. On phones the
+  menu button is icon-only (owner request: no "Menu" text): a 40px square whose
+  three lines close into an X while the menu is open (CSS on `aria-expanded`);
+  its accessible name switches between "Open menu" and "Close menu".
+- Case page footer nav ("Next case study" / "All work"): keeps the 22px side
+  padding of `.wrap` (it uses `padding-block`; the `padding` shorthand had reset
+  the side padding and pinned the links to the screen edges on phones). The
+  "All work" fill only applies on hover-capable devices (`@media (hover: hover)`),
+  so it no longer sticks after a tap on a touch screen; its label stays white on
+  the green fill (the selector has to outweigh `.case-nav a:hover`, which turned
+  it deep green and left it unreadable), and the pressed state is a light mint
+  fill that replaces the system's tap highlight.
+- Section separators: the tinted sections (Skills, Experience) have no border
+  line. They fade from the paper background to white and back inside their own
+  padding (`--section-pad`: 72px, 54px on phones), so content always sits on solid
+  white and the boundary reads as a soft band (owner: "smooth like the reference",
+  keisyazkafathaya2022.github.io/portofolio, which fades its tinted sections the
+  same way).
 - Anchor URLs (`…/#about`, `…/#skills`, `…/#work`, `…/#experience`, `…/#contact`)
   work for sharing: on load, main.js re-scrolls to the hash after rendering (the
   browser's own jump happens before JS fills the sections), again when web fonts

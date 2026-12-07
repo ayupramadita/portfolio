@@ -272,20 +272,48 @@
     stage.addEventListener("pointerleave", function () { frame.style.transform = ""; });
   })();
 
-  /* Mobile nav */
+  /* Nav: the capsule turns more solid once the page scrolls, and the link of the
+     section in view is marked (aria-current) so readers always know where they are. */
+  (function () {
+    var nav = document.querySelector(".nav");
+    if (nav) {
+      var onScroll = function () { nav.classList.toggle("is-scrolled", window.scrollY > 24); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+    var links = Array.prototype.slice.call(document.querySelectorAll("#navLinks a[href^='#']"));
+    var targets = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+    if (!links.length) return;
+    var current = null;
+    var spy = function () {
+      var line = window.scrollY + 150;
+      var idx = -1;
+      targets.forEach(function (t, i) {
+        if (t && t.getBoundingClientRect().top + window.scrollY <= line) idx = i;
+      });
+      var link = idx >= 0 ? links[idx] : null;
+      if (link === current) return;
+      current = link;
+      links.forEach(function (a) { a.removeAttribute("aria-current"); });
+      if (link) link.setAttribute("aria-current", "true");
+    };
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("resize", spy);
+    spy();
+  })();
+
+  /* Mobile nav: the button is icon-only (the burger closes into an X through CSS
+     on aria-expanded), so its accessible name follows the open state. */
   var burger = $("#burger"), links = $("#navLinks");
   if (burger && links) {
-    burger.addEventListener("click", function () {
-      var open = links.classList.toggle("is-open");
+    var setMenu = function (open) {
+      links.classList.toggle("is-open", open);
       burger.setAttribute("aria-expanded", open ? "true" : "false");
-      $("#burgerLabel").textContent = open ? "Close" : "Menu";
-    });
+      burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    };
+    burger.addEventListener("click", function () { setMenu(!links.classList.contains("is-open")); });
     links.addEventListener("click", function (ev) {
-      if (ev.target.tagName === "A") {
-        links.classList.remove("is-open");
-        burger.setAttribute("aria-expanded", "false");
-        $("#burgerLabel").textContent = "Menu";
-      }
+      if (ev.target.tagName === "A") setMenu(false);
     });
   }
 
