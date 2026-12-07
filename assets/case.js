@@ -14,9 +14,28 @@
   };
   document.title = p.title + " · Ayu Pramadita Dewi";
 
-  /* Footer copyright year - same rule as the home page (main.js). */
+  /* Nav + footer behaviour that main.js handles on the home page: CV link
+     target, mobile menu, copyright year. */
+  document.querySelectorAll("[data-cv]").forEach(function (a) { a.href = D.meta.cv; });
   var year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
+  var burger = document.getElementById("burger"), links = document.getElementById("navLinks");
+  if (burger && links) {
+    burger.addEventListener("click", function () {
+      var open = links.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", open ? "true" : "false");
+      var label = document.getElementById("burgerLabel");
+      if (label) label.textContent = open ? "Close" : "Menu";
+    });
+    links.addEventListener("click", function (ev) {
+      if (ev.target.tagName === "A") {
+        links.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+        var label = document.getElementById("burgerLabel");
+        if (label) label.textContent = "Menu";
+      }
+    });
+  }
 
   var roleChip = function (r) {
     var pm = /Project Manager|PM/i.test(r);
