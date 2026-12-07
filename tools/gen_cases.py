@@ -16,10 +16,13 @@ pages = [
     ("ims", "Integrated Management System", "Audit and document management - PT Riung Mitra Lestari"),
 ]
 
-# Favicon: the "A" monogram mark - SVG, 32px PNG fallback, and a touch icon (assets/favicon.svg).
+# Favicon: the transparent PNG network mark, in a dark and a light copy - the browser picks the
+# copy that matches the visitor's system appearance (assets/favicon-*.png) - plus a touch icon.
 FAVICONS = (
-    '  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />\n'
-    '  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />\n'
+    '  <link rel="icon" href="assets/favicon-16-dark.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: dark)" />\n'
+    '  <link rel="icon" href="assets/favicon-32-dark.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />\n'
+    '  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: light)" />\n'
+    '  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />\n'
     '  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />'
 )
 
@@ -31,8 +34,10 @@ TMPL = """<!DOCTYPE html>
   <title>{title} · Ayu Pramadita Dewi</title>
   <meta name="description" content="Case study: {desc}. QA case study by Ayu Pramadita Dewi." />
   <meta name="theme-color" content="#0e7c66" />
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="icon" href="assets/favicon-16-dark.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon-32-dark.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
