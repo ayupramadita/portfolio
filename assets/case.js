@@ -14,6 +14,10 @@
   };
   document.title = p.title + " · Ayu Pramadita Dewi";
 
+  /* Footer copyright year - same rule as the home page (main.js). */
+  var year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+
   var roleChip = function (r) {
     var pm = /Project Manager|PM/i.test(r);
     return '<span class="rolechip' + (pm ? " rolechip--pm" : "") + '">' + esc(r) + "</span>";

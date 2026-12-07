@@ -23,6 +23,7 @@ window.PORTFOLIO = {
     { v: "4+", l: "years in software delivery" },
     { v: "11+", l: "products & projects tested" },
     { v: "20+", l: "modules tested at Jojonomic" },
+    { v: "300+", l: "users on Space Apps" },
   ],
 
   about: [

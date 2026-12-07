@@ -47,8 +47,9 @@ test scope, what I did, screens, highlights, tools, next-case navigation.
 ## Interaction notes
 
 - Hero stats count up when scrolled into view (ease-out, ~1.3s; the "+" suffix is
-  preserved). Instant final values for `prefers-reduced-motion` users. Three stats,
-  kept inside the text column under the actions (owner preference, reverted from a
+  preserved). Instant final values for `prefers-reduced-motion` users. Four stats
+  (4+ / 11+ / 20+ / 300+ users on Space Apps - re-added by owner request), kept
+  inside the text column under the actions (owner preference, reverted from a
   brief full-width band).
 - QA run card (hero, 6-row regression-suite) checks rows off one by one; it
   plays once when scrolled into view and replays from its Rerun button. The
