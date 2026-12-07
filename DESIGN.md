@@ -32,6 +32,7 @@ engineer portfolios.
 | Work card option `fit: "contain"` | Wide screenshots (the Galaxy portal is about 2.14:1) would lose both sides to the 16:9 crop. Contain shows the whole image on a white tile, bottom-aligned so it sits below the kind chip. |
 | Case screens slider (`slider: true` on a page with two or more images) | Several screenshots of one product read better as a timed slideshow than as cropped tiles. Opt-in, so pages that already work as a grid of figures keep it. |
 | Case prose runs full container width | Owner request: the old 72-character measure left a lot of empty paper to the right of the description at desktop width. |
+| OG/Twitter meta + a branded cover (`assets/img/og-cover.png`, 1200×628) on all 12 pages | So shared links (LinkedIn, WhatsApp, Twitter) show a preview card instead of bare text. The cover mirrors the hero identity - paper + emerald, Space Grotesk/Poppins/mono, the pas-foto in the QA arch with check chips, the three stats, and the site URL. A local copy (`linkedin-thumbnail.png`, untracked) is kept in the repo root as the owner's LinkedIn upload file. |
 
 ## Structure
 
