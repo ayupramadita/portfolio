@@ -27,17 +27,22 @@ engineer portfolios.
 | Hero right panel = QA specimen portrait (framed photo inside corner brackets) + a compact regression-suite run card | The photo is the personal hook; its QA-frame treatment (corner brackets, ring, scan line, chips) keeps the QA identity, and the 6-row run is the signature QA animation. Owner preference: one run card, in the hero only (the earlier copy in About was removed). |
 | Works as filterable cards (All / Products / Projects) | 11 items is too many for a flat list; the split mirrors how recruiters think (products vs client projects). |
 | Thin case pages + `data.js` | Every case study shares one renderer (`case.js`), so content edits never touch layout code. |
+| Work cards sorted newest first by `period` (in `main.js`, a stable sort) | Owner request: latest year to oldest. The sort key is the latest year stated in the period; works without a period follow the dated ones in their `data.js` order, because periods are only stated where the sources state them. |
 | Facts only from Notion export + CV | No invented metrics or periods. Project periods left blank where the sources don't state them. |
 | Network favicon (`assets/favicon-16.png`, `favicon-32.png` and their `-dark` copies) | Ring nodes joined by lines on a transparent background, redrawn from the owner's reference image as PNGs only (no tile, no SVG). A PNG cannot restyle itself, so each size exists in two colours and every page links both copies through `media="(prefers-color-scheme: light|dark)"`: the browser loads green lines on a light system and mint lines on a dark one (checked in Chromium). A browser that ignores `media` shows one fixed copy; the light links come last, so a browser that takes the last link shows the green one, which reads on light and dark tabs alike. The 32px copy keeps all six rings of the reference. The 16px copy drops the centre ring and the cross lines, which turn into a blob at that size, and keeps the five outer rings in the same silhouette. The Apple touch icon cannot be transparent, so it keeps a full-bleed light mint tile with the green mark. It replaced the earlier "A" monogram (after the logo favicon on rakeshks2k.github.io) and a "D." monogram that was drafted and set aside. |
 | Work card option `fit: "contain"` | Wide screenshots (the Galaxy portal is about 2.14:1) would lose both sides to the 16:9 crop. Contain shows the whole image on a white tile, bottom-aligned so it sits below the kind chip. |
 | Case screens slider (`slider: true` on a page with two or more images) | Several screenshots of one product read better as a timed slideshow than as cropped tiles. Opt-in, so pages that already work as a grid of figures keep it. |
 | Case prose runs full container width | Owner request: the old 72-character measure left a lot of empty paper to the right of the description at desktop width. |
+| Work section description (`.intro`) runs full container width | Owner request: the old 62-character measure wrapped the one-line description and left empty paper to its right at desktop width. |
 | OG/Twitter meta + a branded cover (`assets/img/og-cover.png`, 1200×628) on all 12 pages | So shared links (LinkedIn, WhatsApp, Twitter) show a preview card instead of bare text. The cover mirrors the hero identity - paper + emerald, Space Grotesk/Poppins/mono, the pas-foto in the QA arch with check chips, the three stats, and the site URL. A local copy (`linkedin-thumbnail.png`, untracked) is kept in the repo root as the owner's LinkedIn upload file. |
+| Services section: numbered rows (`01` to `06`) with output chips, then "From request to release" as four joined cards | Recruiters read scope as a list of things they can hand over, so each service is one row: what I do and what comes out of it (owner request, after the Services section on ivanrayhannn.github.io). The rows first carried a role prefix (`BA-01`, `QA-01`); the owner asked for numbers only, so the role is no longer shown per row and each number comes from the row's order. QA gets three rows because it is the lead identity. The outputs are mint chips: the beige chips elsewhere are tools that lift on hover, and these are not interactive. The reference's separate document chain became these output chips, so each document sits beside the service that produces it. That leaves the chevron row for the four-step process (owner request, after keisyazkafathaya2022.github.io/portofolio; user approval of the BRD/FSD and backlog grooming were added by the owner). The rows sit on the paper between rules, not in cards, to differ from the card-heavy rest of the page. |
+| About: the role cards start level with the section title | Owner request. In the two-column layout the cards were level with the kicker above the title, so `.about__side` now has a 37px top margin (the height of the kicker line plus its margin) from 961px up. The stacked layout below that keeps no offset. |
+| Certification cards: the certificate as a thumbnail, then the year and the title; the card opens a preview | Owner request, after the Certifications cards on rakeshks2k.github.io/portfolio. The list used to be year-and-title lines with a 🎓 mark; the images let a recruiter see each certificate without opening a file. A thumbnail is the whole certificate (A4 landscape, about 1:1.41; `object-fit: contain` keeps any other shape whole), not a crop, because a cropped certificate reads as a mistake. The images are the owner's files (`assets/img/* certified.jpg`, 0.7 to 2.1 MB): thumbnails load lazily and the preview shows the same file, so nothing downloads twice. A certificate without an image gets a text-only card. The Instagram Marketing certificate was removed by the owner. |
 
 ## Structure
 
 `index.html` - hero (stats, QA specimen portrait + regression run) → about (intro
-+ role pillars) → skills accordion
++ role pillars) → services (what-I-do rows + from-request-to-release cards) → skills accordion
 (single-open, with a click hint) + tools/certs → work grid (filter) → experience
 (sticky intro/education column + timeline) → learning → contact.
 
@@ -110,7 +115,7 @@ test scope, what I did, screens, highlights, tools, next-case navigation.
   white and the boundary reads as a soft band (owner: "smooth like the reference",
   keisyazkafathaya2022.github.io/portofolio, which fades its tinted sections the
   same way).
-- Anchor URLs (`…/#about`, `…/#skills`, `…/#work`, `…/#experience`, `…/#contact`)
+- Anchor URLs (`…/#about`, `…/#services`, `…/#skills`, `…/#work`, `…/#experience`, `…/#contact`)
   work for sharing: on load, main.js re-scrolls to the hash after rendering (the
   browser's own jump happens before JS fills the sections), again when web fonts
   arrive, and once more after the skills accordion's initial expansion settles -
@@ -140,6 +145,22 @@ test scope, what I did, screens, highlights, tools, next-case navigation.
   focus, in a hidden tab, off-screen, and from its pause/play button (WCAG 2.2.2);
   a manual change restarts the interval. With `prefers-reduced-motion` there is no
   auto-advance, changes are instant, and the button is hidden.
+- Services: the heading column is sticky (top 90px, the offset of the Experience
+  side column) while the six rows scroll, and returns to normal flow below 961px.
+  "From request to release" is four joined cards with a chevron between
+  neighbours. Four across, every title gets the height of two lines, so the
+  lists start level when one title wraps. Between 960px and 601px it is 2 x 2:
+  every card gets its own border and the chevrons are hidden, because the
+  reading order turns a corner. Below that it is one card per row. The nav has a sixth link, "Services" (`#services`
+  on the home page, `index.html#services` on the case pages and in the
+  `tools/gen_cases.py` template); the scroll-spy picks it up with the others.
+- Certifications: the whole card is one button. Hover and keyboard focus darken
+  the thumbnail and show an eye; screens without hover keep a small eye in the
+  thumbnail's corner as the tap hint. The preview is a native `<dialog>`: it
+  closes with Esc, the close button or a click on the backdrop, and focus
+  returns to the card. The page behind it stops scrolling while it is open
+  (`html:has(.lightbox[open])`; browsers without `:has()` only lose that). The
+  dialog fades in; with `prefers-reduced-motion` it appears at once.
 - Contact: icon cards (email / phone / WhatsApp / LinkedIn) with inline Bootstrap
   Icons SVGs, Rakesh-style icon-box layout on the dark contact section. WhatsApp
   points to wa.me with the same number as the phone field.

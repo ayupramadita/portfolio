@@ -27,25 +27,108 @@ window.PORTFOLIO = {
   ],
 
   about: [
-    "I'm a Quality Assurance Analyst at Salt Indonesia, working across QA, business analysis, and project management on web and mobile products. I sit between business stakeholders, designers, and developers - turning requirements into testable scope, catching issues before users do, and keeping delivery on schedule.",
-    "Over the last four-plus years I've helped ship HRIS platforms, AI products, ERP systems, and client web applications - from manual test design and UAT to automation with Python Playwright and performance testing with JMeter. Everywhere I work, I care about the same thing: software that behaves the way the business actually needs it to.",
+    "I'm a technology professional with a background in Quality Assurance, Business Analysis, and Project Management, working across web and mobile product development. I bridge the gap between business stakeholders, designers, and developers — translating business needs into functional requirements, ensuring software quality, and supporting effective project delivery.",
+    "Over the past four-plus years, I've contributed to a wide range of digital products and business applications across various domains, including AI-powered solutions, HRIS, ERP, Loan Management, Expense Management, Reimbursement, Office Booking, and other enterprise systems. My experience spans business requirements analysis, manual and API testing, UAT, test automation with Python Playwright, and performance testing with JMeter.",
+    "Across every project, I focus on one thing: building reliable digital solutions that work as intended and deliver meaningful value to the business and its users.",
   ],
 
   pillars: [
     {
       code: "QA",
       title: "Quality Assurance",
-      desc: "I design and run manual and automated tests, then track every defect through to a verified fix - so nothing reaches users untested.",
+      desc: "I design and execute manual and automated tests, identify and track defects, and verify fixes to ensure software functionality, reliability, and overall product quality.",
     },
     {
       code: "BA",
       title: "Business Analyst",
-      desc: "I turn stakeholder needs into BRDs and FSDs with mapped workflows that developers can build from without guesswork.",
+      desc: "I translate business needs and stakeholder requirements into clear BRDs, FSDs, and mapped workflows, providing development teams with well-defined functional specifications.",
     },
     {
       code: "PM",
       title: "Project Management",
-      desc: "I coordinate sprints, backlogs, and stakeholders so scope, progress, and delivery stay visible from kickoff to release.",
+      desc: "I coordinate development activities, manage backlogs and priorities, and align stakeholders to maintain project visibility, track progress, and support successful delivery.",
+    },
+  ],
+
+  /* Home page, Services. Each row: what I do, and the output (rendered as
+     chips). main.js numbers the rows by their order here. Facts from the
+     CV/Notion export; "user approval" and "grooming" were added by the owner. */
+  services: {
+    items: [
+      {
+        title: "Requirements & documentation",
+        text:
+          "I gather requirements from users and stakeholders, analyze them, and translate the business needs into BRDs and FSDs, then coordinate the users' approval of both documents.",
+        output: ["BRD", "FSD", "User approval"],
+      },
+      {
+        title: "Business process & user flow mapping",
+        text:
+          "I turn business processes into workflow maps and user flows, working with Business Process Managers, UI/UX designers, and developers so design and build start from the same picture.",
+        output: ["Workflow maps", "User flows"],
+      },
+      {
+        title: "Sprint & delivery coordination",
+        text:
+          "I groom and prioritize the backlog, coordinate sprint planning, and track progress, timeline, and risks. I keep stakeholders, analysts, designers, and developers aligned and clear blockers as they appear.",
+        output: ["Groomed backlog", "Sprint plan", "Timeline & risk status"],
+      },
+      {
+        title: "Test design & manual testing",
+        text:
+          "From the requirements I write the test plan, cases, and scripts, then run them by hand across every user role on web and mobile: smoke, functional, regression, exploratory, and UI/UX testing. Each defect is logged in Jira and retested until the fix is verified.",
+        output: ["Test plan", "Test cases", "Defect log"],
+      },
+      {
+        title: "Automation, API & performance testing",
+        text:
+          "I build Python Playwright suites for the smoke and regression runs that protect critical flows, test APIs with Postman, check API documentation against Swagger, and load- and stress-test with JMeter.",
+        output: ["Playwright suites", "API validation", "Load test results"],
+      },
+      {
+        title: "UAT & release validation",
+        text:
+          "I coordinate UAT with users and stakeholders, check every implemented feature against its business requirement, and run sanity and regression testing before each production deployment. After release, I help investigate production issues.",
+        output: ["UAT feedback", "Execution report", "Release validation"],
+      },
+    ],
+  },
+
+  /* Home page, second block of Services: one feature from request to release,
+     shown as four joined cards. Numbers are added by main.js. */
+  process: [
+    {
+      title: "Business & Requirements",
+      items: [
+        "Requirements gathering from users and stakeholders",
+        "Business process and workflow mapping",
+        "BRD and FSD preparation",
+        "Requirements review and stakeholder approval",
+      ],
+    },
+    {
+      title: "Scope & Planning",
+      items: [
+        "Backlog grooming and sprint planning",
+        "Test planning and test case preparation",
+        "Timeline tracking, risk assessment, and blocker management",
+      ],
+    },
+    {
+      title: "Development & Testing",
+      items: [
+        "Manual, API, and performance testing",
+        "Playwright-based smoke and regression testing",
+        "Defect tracking, verification, and retesting",
+      ],
+    },
+    {
+      title: "Release & Continuous Improvement",
+      items: [
+        "UAT coordination with users and stakeholders",
+        "Pre-deployment sanity and regression testing",
+        "Production issue investigation and follow-up",
+      ],
     },
   ],
 
@@ -100,14 +183,18 @@ window.PORTFOLIO = {
     "AWS", "DynamoDB", "Cyberduck", "Microsoft Office", "Google Workspace", "OpenCode",
   ],
 
-  /* Newest first (main.js also sorts by year before rendering). */
+  /* Newest first (main.js also sorts by year before rendering). "img" is the
+     certificate image (files added by the owner): the card thumbnail and the
+     preview. A certificate without an image gets a text-only card. */
   certs: [
-    { t: "ASEAN DSE 2023 Enablement Session - SAP Analytics Cloud", y: "2023" },
-    { t: "Implementor Associate Certified - Officeless Operating System", y: "2022" },
-    { t: "Microsoft Office Desktop Application Certified", y: "2021", id: "21UBC12074540" },
-    { t: "Instagram Marketing Certified", y: "2021", id: "011/SK-IG/GM/VI/2020" },
+    { t: "ASEAN DSE 2023 Enablement Session - SAP Analytics Cloud", y: "2023", img: "assets/img/SAP certified.jpg" },
+    { t: "Implementor Associate Certified - Officeless Operating System", y: "2022", img: "assets/img/OOS certified.jpg" },
+    { t: "Microsoft Office Desktop Application Certified", y: "2021", id: "21UBC12074540", img: "assets/img/Microsoft certified.jpg" },
   ],
 
+  /* Newest first: main.js sorts by the latest year in "period" before rendering.
+     Works without a period (only where the sources don't state one) come after
+     the dated ones, in the order written here. */
   works: [
     {
       id: "space-apps",

@@ -38,6 +38,7 @@
       <a href="#top" class="nav__logo" aria-label="Dita - Ayu Pramadita Dewi, back to top">Dita<span aria-hidden="true">.</span></a>
       <nav class="nav__links" id="navLinks" aria-label="Sections">
         <a href="#about">About</a>
+        <a href="#services">Services</a>
         <a href="#skills">Skills</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
@@ -125,8 +126,27 @@
           <div class="about__text" id="aboutText"><p class="state">Loading profile…</p></div>
         </div>
         <aside class="about__side">
-          <ul class="pillars" id="pillars" aria-label="What I do"></ul>
+          <ul class="pillars" id="pillars" aria-label="My three roles"></ul>
         </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES: what I do (numbered rows with their output), then the process
+         from request to release as four joined cards. -->
+    <section class="section" id="services" aria-labelledby="servicesTitle">
+      <div class="wrap services">
+        <div class="services__head">
+          <p class="kicker">Services</p>
+          <h2 class="title" id="servicesTitle">What I do</h2>
+          <p class="intro">A closer look at what I do, how I approach each responsibility, and the value I bring throughout the software development lifecycle — connecting business needs, software quality, and project delivery.</p>
+        </div>
+        <ol class="svc" id="svcList"><li class="state">Loading services…</li></ol>
+      </div>
+
+      <div class="wrap flow">
+        <h3 class="subtitle">From request to release</h3>
+        <p class="intro">I follow the product development journey from understanding business needs and defining requirements to validating functionality, supporting delivery, and improving the overall user experience.</p>
+        <ol class="steps" id="processSteps"><li class="state">Loading…</li></ol>
       </div>
     </section>
 
@@ -152,8 +172,8 @@
     <section class="section" id="work" aria-labelledby="workTitle">
       <div class="wrap">
         <p class="kicker">Selected work</p>
-        <h2 class="title" id="workTitle">Products &amp; projects</h2>
-        <p class="intro">Eleven things I've tested, analyzed, or delivered. Open any card for the full case study.</p>
+        <h2 class="title" id="workTitle">Products &amp; Projects</h2>
+        <p class="intro">Things I've tested, analyzed, or delivered. Open any card for the full case study.</p>
         <div class="filters" id="filters" role="group" aria-label="Filter work">
           <button type="button" class="filter is-on" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter" data-filter="Product" aria-pressed="false">Products</button>
@@ -207,6 +227,17 @@
       <p>© <span id="year"></span> Ayu Pramadita Dewi</p>
     </div>
   </footer>
+
+  <!-- Certificate preview, opened from a certification card (main.js). -->
+  <dialog class="lightbox" id="certLightbox" aria-labelledby="certLightboxTitle">
+    <div class="lightbox__inner">
+      <button type="button" class="lightbox__close" aria-label="Close preview"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"/></svg></button>
+      <figure class="lightbox__figure">
+        <img id="certLightboxImg" alt="" />
+        <figcaption><span class="lightbox__year" id="certLightboxYear"></span><span id="certLightboxTitle"></span></figcaption>
+      </figure>
+    </div>
+  </dialog>
 
   <script src="assets/data.js" defer></script>
   <script src="assets/main.js" defer></script>

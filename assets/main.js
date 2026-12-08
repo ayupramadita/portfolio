@@ -31,8 +31,12 @@
     }
   };
 
-  /* Contact cards (icons: Bootstrap Icons, MIT). WhatsApp shares the phone number. */
+  /* Inline icons (Bootstrap Icons, MIT): contact cards, certification cards
+     and the certificate preview. WhatsApp shares the phone number. */
   var ICONS = {
+    eye: "M16 8s-3-5.5-8-5.5S0 8 0 8s3 5.5 8 5.5S16 8 16 8zM1.173 8a13.133 13.133 0 0 1 1.66-2.043C4.12 4.668 5.88 3.5 8 3.5c2.12 0 3.879 1.168 5.168 2.457A13.133 13.133 0 0 1 14.828 8c-.058.087-.122.183-.195.288-.335.48-.83 1.12-1.465 1.755C11.879 11.332 10.119 12.5 8 12.5c-2.12 0-3.879-1.168-5.168-2.457A13.134 13.134 0 0 1 1.172 8z",
+    eyePupil: "M8 5.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM4.5 8a3.5 3.5 0 1 1 7 0 3.5 3.5 0 0 1-7 0z",
+    x: "M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z",
     mail: "M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V4Zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1H2Zm13 2.383-4.708 2.825L15 11.105V5.383Zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741ZM1 11.105l4.708-2.897L1 5.383v5.722Z",
     phone: "M3.654 1.328a.678.678 0 0 0-1.015-.063L1.605 2.3c-.483.484-.661 1.169-.45 1.77a17.568 17.568 0 0 0 4.168 6.608 17.569 17.569 0 0 0 6.608 4.168c.601.211 1.286.033 1.77-.45l1.034-1.034a.678.678 0 0 0-.063-1.015l-2.307-1.794a.678.678 0 0 0-.58-.122l-2.19.547a1.745 1.745 0 0 1-1.657-.459L5.482 8.062a1.745 1.745 0 0 1-.46-1.657l.548-2.19a.678.678 0 0 0-.122-.58L3.654 1.328zM1.884.511a1.745 1.745 0 0 1 2.612.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.678.678 0 0 0 .178.643l2.457 2.457a.678.678 0 0 0 .644.178l2.189-.547a1.745 1.745 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.634 18.634 0 0 1-7.01-4.42 18.634 18.634 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877L1.885.511z",
     whatsapp: "M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z",
@@ -109,6 +113,36 @@
   var workMore = $("#workMore");
   if (workMore) { workMore.textContent = D.workMore || ""; workMore.hidden = !D.workMore; }
 
+  /* Services: one row per service - its number, what I do, and the output (mint
+     chips; they are not interactive, unlike the tool chips). The number follows
+     the row order in data.js. Both lists here tell readers the position
+     themselves, so the printed numbers are hidden from them. */
+  var twoDigit = function (n) { return ("0" + n).slice(-2); };
+  var serviceItems = D.services && D.services.items ? D.services.items : [];
+  setSection("#svcList", serviceItems.map(function (s, i) {
+    return '<li class="svc__row">' +
+      '<span class="svc__n" aria-hidden="true">' + twoDigit(i + 1) + "</span>" +
+      '<div class="svc__body">' +
+      '<h3 class="svc__title">' + esc(s.title) + "</h3>" +
+      '<p class="svc__text">' + esc(s.text) + "</p>" +
+      '<div class="svc__out"><span class="svc__label">Output</span>' +
+      '<ul class="svc__chips">' +
+      (s.output || []).map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") +
+      "</ul></div></div></li>";
+  }).join(""));
+
+  /* Process (second block of Services): four joined cards, numbered by their
+     order in data.js. The list itself tells readers the step position, so the
+     large number is hidden from them. */
+  setSection("#processSteps", (D.process || []).map(function (st, i) {
+    return '<li class="step">' +
+      '<span class="step__n" aria-hidden="true">' + twoDigit(i + 1) + "</span>" +
+      '<h4 class="step__title">' + esc(st.title) + "</h4>" +
+      '<ul class="step__items">' +
+      st.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") +
+      "</ul></li>";
+  }).join(""));
+
   /* Skills accordion - one group open at a time */
   setSection("#skillGroups", D.skills.map(function (g, i) {
     return '<li class="acc' + (i === 0 ? " is-open" : "") + '">' +
@@ -141,11 +175,54 @@
   });
   accItems.forEach(function (acc) { accSet(acc, acc.classList.contains("is-open")); });
   setSection("#tools", D.tools.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join(""));
-  // Certifications: newest first (a stable sort, so same-year entries keep their data.js order).
+  /* Certifications: newest first (a stable sort, so same-year entries keep their
+     data.js order). Each card is one button: the certificate as a thumbnail,
+     then the year and the title. Hover and keyboard focus show an eye over the
+     thumbnail (touch screens keep it in the corner); selecting the card opens
+     the certificate in the preview dialog below. */
   var newestFirst = function (a, b) { return (parseInt(b.y, 10) || 0) - (parseInt(a.y, 10) || 0); };
-  setSection("#certs", D.certs.slice().sort(newestFirst).map(function (c) {
-    return '<li><span class="cert-y">' + esc(c.y) + "</span>" + esc(c.t) + (c.id ? ' <span class="sr-only">(Credential ID ' + esc(c.id) + ")</span>" : "") + "</li>";
+  var certs = (D.certs || []).slice().sort(newestFirst);
+  setSection("#certs", certs.map(function (c, i) {
+    var text = '<span class="cert__year">' + esc(c.y) + "</span> " +
+      '<span class="cert__title">' + esc(c.t) + "</span>" +
+      (c.id ? ' <span class="sr-only">(Credential ID ' + esc(c.id) + ")</span>" : "") +
+      ' <span class="sr-only">View certificate.</span>';
+    if (!c.img) return '<li class="cert"><div class="cert__body">' + text + "</div></li>";
+    return '<li class="cert"><button type="button" class="cert__btn" data-cert="' + i + '">' +
+      '<span class="cert__media"><img src="' + esc(c.img) + '" alt="" loading="lazy" />' +
+      '<span class="cert__eye" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="' + ICONS.eye + '"/><path d="' + ICONS.eyePupil + '"/></svg></span></span>' +
+      '<span class="cert__body">' + text + "</span></button></li>";
   }).join(""));
+
+  /* Certificate preview. A native <dialog> supplies the Esc key, the dimmed
+     page and the focus return to the card; CSS stops the page behind it from
+     scrolling while it is open. The preview shows the same file as the
+     thumbnail, which the browser has already loaded. */
+  var lightbox = document.getElementById("certLightbox");
+  var certsList = document.getElementById("certs");
+  if (lightbox && certsList) {
+    var lbImg = document.getElementById("certLightboxImg");
+    var lbYear = document.getElementById("certLightboxYear");
+    var lbTitle = document.getElementById("certLightboxTitle");
+    certsList.addEventListener("click", function (e) {
+      var btn = e.target.closest(".cert__btn");
+      if (!btn) return;
+      var c = certs[Number(btn.getAttribute("data-cert"))];
+      if (!c) return;
+      // No dialog support: the certificate still opens, in its own tab.
+      if (typeof lightbox.showModal !== "function") { window.open(c.img, "_blank"); return; }
+      lbImg.src = c.img;
+      lbImg.alt = "Certificate: " + c.t;
+      lbYear.textContent = c.y;
+      lbTitle.textContent = c.t;
+      lightbox.showModal();
+    });
+    lightbox.querySelector(".lightbox__close").addEventListener("click", function () { lightbox.close(); });
+    lightbox.addEventListener("click", function (e) {
+      // A click on the backdrop reports the dialog itself as its target.
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
 
   /* Work cards */
   var roleChip = function (r) {
@@ -172,7 +249,18 @@
       '<a class="card__cta" href="' + esc(w.id) + '.html">Read case study <span aria-hidden="true">→</span></a>' +
       "</div></li>";
   };
-  setSection("#cards", D.works.map(cardHtml).join(""));
+  /* Newest first (owner request). The sort key is the latest year in "period"
+     ("2024 - 2025" sorts as 2025, "Present" as this year); works without a period
+     follow the dated ones. A stable sort, so equal keys keep their data.js order. */
+  var workYear = function (w) {
+    var p = String(w.period || "");
+    if (/present|current/i.test(p)) return new Date().getFullYear();
+    var years = p.match(/\d{4}/g);
+    return years ? Math.max.apply(null, years) : 0;
+  };
+  setSection("#cards", D.works.slice().sort(function (a, b) {
+    return workYear(b) - workYear(a);
+  }).map(cardHtml).join(""));
 
   /* Work filter */
   var filters = document.querySelectorAll(".filter");

@@ -52,6 +52,7 @@ TMPL = """<!DOCTYPE html>
       <a href="index.html" class="nav__logo" aria-label="Ayu Pramadita, back to home">Ayu<span aria-hidden="true">.</span></a>
       <nav class="nav__links" id="navLinks" aria-label="Sections">
         <a href="index.html#about">About</a>
+        <a href="index.html#services">Services</a>
         <a href="index.html#skills">Skills</a>
         <a href="index.html#work">Work</a>
         <a href="index.html#experience">Experience</a>
