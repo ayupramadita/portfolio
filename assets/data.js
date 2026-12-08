@@ -114,7 +114,7 @@ window.PORTFOLIO = {
       kind: "Product",
       title: "Space Apps",
       client: "Salt Indonesia (internal)",
-      roles: ["QA", "(Plt) PM", "BA"],
+      roles: ["QA", "PM", "BA"],
       period: "2024",
       blurb:
         "Integrated employee productivity platform - attendance, OKR & performance review, sales projects, IT assets, employee self-service, and LMS integration. I tested every module end to end and ran delivery as acting PM.",
@@ -162,7 +162,7 @@ window.PORTFOLIO = {
       kind: "Product",
       title: "Galaxy System",
       client: "Salt Indonesia (internal)",
-      roles: ["QA", "(Plt) PM", "BA"],
+      roles: ["QA", "PM", "BA"],
       period: "2026",
       blurb:
         "Centralized employee portal that consolidates internal applications into one responsive access point for the whole organization.",
@@ -175,7 +175,7 @@ window.PORTFOLIO = {
       kind: "Product",
       title: "Salt Indonesia Group Website",
       client: "SALT.ID ecosystem",
-      roles: ["QA", "(Plt) PM"],
+      roles: ["QA", "PM"],
       period: "",
       blurb:
         "Company profile website for the Salt Indonesia ecosystem - SALT.ID, Youibot, Optiron, Geekz, Zerotrust, and Padbot - across six brand pages.",
@@ -313,7 +313,7 @@ window.PORTFOLIO.pages = {
     kind: "Product",
     title: "Space Apps",
     subtitle: "Employee productivity platform - Salt Indonesia",
-    roles: ["Quality Assurance", "(Plt) Project Manager", "Business Analyst"],
+    roles: ["Quality Assurance", "Project Manager", "Business Analyst"],
     meta: [
       ["Client", "Salt Indonesia (internal)"],
       ["Period", "2024"],
@@ -483,7 +483,7 @@ window.PORTFOLIO.pages = {
     kind: "Product",
     title: "Galaxy System",
     subtitle: "Centralized employee portal - Salt Indonesia",
-    roles: ["Quality Assurance", "(Plt) Project Manager", "Business Analyst"],
+    roles: ["Quality Assurance", "Project Manager", "Business Analyst"],
     meta: [
       ["Client", "Salt Indonesia (internal)"],
       ["Period", "2026"],
@@ -540,7 +540,7 @@ window.PORTFOLIO.pages = {
     kind: "Product",
     title: "Salt Indonesia Group Website",
     subtitle: "Company profile for the SALT.ID ecosystem",
-    roles: ["Quality Assurance", "(Plt) Project Manager"],
+    roles: ["Quality Assurance", "Project Manager"],
     meta: [
       ["Client", "SALT.ID, Youibot, Optiron, Geekz, Zerotrust, Padbot"],
       ["Platform", "Web - company profile"],
