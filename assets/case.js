@@ -159,7 +159,7 @@
 
   // Header
   html += '<section class="case-hero"><div class="wrap">' +
-    '<a class="case-hero__back" href="index.html">← Back to all work</a>' +
+    '<a class="case-hero__back" href="./">← Back to all work</a>' +
     '<span class="case-hero__kind">' + esc(p.kind) + "</span>" +
     "<h1>" + esc(p.title) + "</h1>" +
     '<p class="case-hero__sub">' + esc(p.subtitle) + "</p>" +
@@ -207,7 +207,7 @@
   } else {
     html += "<span></span>";
   }
-  html += '<a class="case-nav__all" href="index.html#work">All work</a></nav>';
+  html += '<a class="case-nav__all" href="./#work">All work</a></nav>';
 
   root.innerHTML = html;
   if (p.slider && p.images && p.images.length > 1) initSlider(p.images);
