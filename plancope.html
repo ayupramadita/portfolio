@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Plancope · Ayu Pramadita Dewi</title>
+  <meta name="description" content="Case study: development progress tracker I designed and built to replace an Excel monitoring workflow. Product design & development case study by Ayu Pramadita Dewi." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Ayu Pramadita Dewi Portfolio" />
+  <meta property="og:title" content="Plancope · Ayu Pramadita Dewi" />
+  <meta property="og:description" content="Case study: development progress tracker I designed and built to replace an Excel monitoring workflow. Product design & development case study by Ayu Pramadita Dewi." />
+  <meta property="og:url" content="https://ayupramadita.github.io/portfolio/plancope.html" />
+  <meta property="og:image" content="https://ayupramadita.github.io/portfolio/assets/img/plancope-dashboard.png" />
+  <meta property="og:image:alt" content="Plancope development tracking dashboard" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Plancope · Ayu Pramadita Dewi" />
+  <meta name="twitter:description" content="Case study: development progress tracker I designed and built to replace an Excel monitoring workflow. Product design & development case study by Ayu Pramadita Dewi." />
+  <meta name="twitter:image" content="https://ayupramadita.github.io/portfolio/assets/img/plancope-dashboard.png" />
+  <meta name="theme-color" content="#0e7c66" />
+  <!-- Favicon: transparent PNG network mark. The browser picks the dark or light copy to match the visitor's system appearance. -->
+  <link rel="icon" href="assets/favicon-16-dark.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon-32-dark.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png" media="(prefers-color-scheme: light)" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#caseRoot">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a href="./" class="nav__logo" aria-label="Dita - Ayu Pramadita Dewi, back to home">Dita<span aria-hidden="true">.</span></a>
+      <nav class="nav__links" id="navLinks" aria-label="Sections">
+        <a href="./#about">About</a>
+        <a href="./#services">Services</a>
+        <a href="./#skills">Skills</a>
+        <a href="./#work">Work</a>
+        <a href="./#experience">Experience</a>
+        <a href="./#contact">Contact</a>
+      </nav>
+      <a class="nav__cv" data-cv target="_blank" rel="noopener">CV (PDF)</a>
+      <button class="nav__menu" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12" /><path d="M2 8h12" /><path d="M2 12h12" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="app-error" id="appError" role="alert" hidden>
+    <div class="wrap">
+      <strong>This page couldn't load its content.</strong>
+      Refresh the page. If it keeps happening, email
+      <a href="mailto:ayupramaditadewi@gmail.com">ayupramaditadewi@gmail.com</a>.
+    </div>
+  </div>
+
+  <main id="caseRoot" aria-label="Case study"></main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year"></span> Ayu Pramadita Dewi</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js" defer></script>
+  <script>window.CASE_PAGE = "plancope";</script>
+  <script src="assets/case.js" defer></script>
+</body>
+</html>

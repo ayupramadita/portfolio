@@ -209,6 +209,18 @@ window.PORTFOLIO = {
       alt: "Space Apps employee dashboard",
     },
     {
+      id: "plancope",
+      kind: "Product",
+      title: "Plancope",
+      client: "Internal tool (self-initiated)",
+      roles: ["Design", "Development", "QA"],
+      period: "2026",
+      blurb:
+        "Development progress tracker I designed and built to replace my Excel monitoring workflow - dashboard, meetings with action items, notes board, and two-way Excel import/export.",
+      img: "assets/img/plancope-dashboard.png",
+      alt: "Plancope development tracking dashboard",
+    },
+    {
       id: "glabs",
       kind: "Product",
       title: "GLabs",
@@ -452,6 +464,72 @@ window.PORTFOLIO.pages = {
       { src: "assets/img/space-apps-icons.png", alt: "New icon set for the employee view", caption: "Employee-view icon set" },
     ],
     tools: ["Jira", "Microsoft Excel", "Postman", "Swagger", "Python Playwright", "JMeter", "Microsoft Teams", "Microsoft Office"],
+    next: "plancope",
+  },
+
+  "plancope": {
+    kind: "Product",
+    title: "Plancope",
+    subtitle: "Development progress tracker - self-initiated internal tool",
+    roles: ["Product Design", "Development", "Quality Assurance"],
+    meta: [
+      ["Client", "Internal tool (self-initiated)"],
+      ["Period", "2026"],
+      ["Platform", "Web (Node.js)"],
+      ["Status", "In production, used daily"],
+    ],
+    intro: [
+      "Plancope is a development-tracking dashboard I designed and built to replace the Excel spreadsheet I used to monitor software development progress. It keeps features, change requests, and fixes from every application in one place - with release targets, deploy dates, a status workflow, meeting records, and quick sticky notes - so status reporting no longer means juggling pivot tables.",
+      "I shaped the data model and the interface to mirror the spreadsheet workflow the team already knew, then grew the tool through iterative change rounds: dashboards, filtering, two-way Excel import/export, meeting records with action items, and a notes board - shipping each round and verifying it with automated browser checks.",
+    ],
+    sections: [
+      {
+        h: "What it does",
+        list: [
+          "Developments tracker - features across 6 applications with type (Bug / CR / Improvement / New), release target, deploy date, and a status workflow from Backlog to Done",
+          "Excel-compatible - import rows from the legacy spreadsheet and export the live tracker back to .xlsx with one click",
+          "Dashboard - status distribution, progress per application, breakdown by type, upcoming & overdue items, recent deployments, and open meeting action items",
+          "Meetings - attendees, rich-text notes (bold, italic, bullet & numbered lists), and checkable action items that surface on the dashboard until they are done",
+          "Notes board - color-coded sticky notes with a rich text editor, previews with smart clamping, and full detail pages",
+          "Applications & users - master data with pagination, behind login sessions with role-based access",
+          "Search, combined filters, date-range filtering, per-column sorting, page-size control, hover tooltips for long text, and consistent detail views",
+        ],
+      },
+      {
+        h: "How it's built",
+        list: [
+          "Node.js + Express REST API with JSON file storage - no database setup, easy to self-host",
+          "Vanilla JavaScript single-page app with hash routing - no build step, loads instantly",
+          "Every rendered note goes through an HTML sanitizer, so the rich text editor can never inject markup",
+          "ExcelJS powers the .xlsx import template and one-click export",
+          "Cookie-based sessions with hashed passwords and role handling",
+          "Each change round is verified with Playwright browser checks - measured rendering, computed styles, and end-to-end form flows - then committed to Git so code and data stay backed up",
+        ],
+      },
+      {
+        h: "Design approach",
+        list: [
+          "Column layout, fixed widths, and terminology mirror the Excel sheet it replaced, so the team switched without training",
+          "Information density without clutter - clamped previews, hover tooltips, and full text on demand",
+          "Same column grid across list and detail pages, so eye movement stays predictable",
+        ],
+      },
+    ],
+    /* slider: true shows these as an auto-advancing slider (5s per screen). */
+    slider: true,
+    images: [
+      { src: "assets/img/plancope-dashboard.png", alt: "Plancope dashboard with status distribution and progress per application", caption: "Dashboard - status distribution, per-application progress, upcoming & overdue" },
+      { src: "assets/img/plancope-developments.png", alt: "Plancope developments table with filters and Excel export", caption: "Developments - searchable, filterable tracker" },
+      { src: "assets/img/plancope-meeting.png", alt: "Plancope meeting detail with rich text notes", caption: "Meetings - rich text notes and action items" },
+      { src: "assets/img/plancope-notes.png", alt: "Plancope notes board with color-coded sticky notes", caption: "Notes - color-coded sticky notes board" },
+    ],
+    highlights: [
+      "Replaced a manual Excel monitoring workflow with a live dashboard the team can read at a glance.",
+      "Kept Excel compatibility both ways - import the legacy data, export the tracker for stakeholders.",
+      "Shipped through iterative change rounds, each verified with automated Playwright checks.",
+      "Self-hosted on Node.js with file-based storage and Git-backed data - no infrastructure cost.",
+    ],
+    tools: ["Node.js", "Express", "Vanilla JavaScript", "ExcelJS", "Playwright", "Git"],
     next: "glabs",
   },
 
