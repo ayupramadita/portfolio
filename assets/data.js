@@ -476,11 +476,11 @@ window.PORTFOLIO.pages = {
       ["Client", "Internal tool (self-initiated)"],
       ["Period", "2026"],
       ["Platform", "Web (Node.js)"],
-      ["Status", "In production, used daily"],
+      ["Status", "Runs locally, used daily for personal operations"],
     ],
     intro: [
       "Plancope is a development-tracking dashboard I designed and built to replace the Excel spreadsheet I used to monitor software development progress. It keeps features, change requests, and fixes from every application in one place - with release targets, deploy dates, a status workflow, meeting records, and quick sticky notes - so status reporting no longer means juggling pivot tables.",
-      "I shaped the data model and the interface to mirror the spreadsheet workflow the team already knew, then grew the tool through iterative change rounds: dashboards, filtering, two-way Excel import/export, meeting records with action items, and a notes board - shipping each round and verifying it with automated browser checks.",
+      "I shaped the data model and the interface to mirror the spreadsheet workflow I already knew, then grew the tool through iterative change rounds: dashboards, filtering, two-way Excel import/export, meeting records with action items, and a notes board - shipping each round and verifying it with automated browser checks.",
     ],
     sections: [
       {
@@ -509,7 +509,7 @@ window.PORTFOLIO.pages = {
       {
         h: "Design approach",
         list: [
-          "Column layout, fixed widths, and terminology mirror the Excel sheet it replaced, so the team switched without training",
+          "Column layout, fixed widths, and terminology mirror the Excel sheet it replaced, so moving over needed no adjustment",
           "Information density without clutter - clamped previews, hover tooltips, and full text on demand",
           "Same column grid across list and detail pages, so eye movement stays predictable",
         ],
@@ -524,7 +524,7 @@ window.PORTFOLIO.pages = {
       { src: "assets/img/plancope-notes.png", alt: "Plancope notes board with color-coded sticky notes", caption: "Notes - color-coded sticky notes board" },
     ],
     highlights: [
-      "Replaced a manual Excel monitoring workflow with a live dashboard the team can read at a glance.",
+      "Replaced a manual Excel monitoring workflow with a live dashboard that surfaces progress at a glance.",
       "Kept Excel compatibility both ways - import the legacy data, export the tracker for stakeholders.",
       "Shipped through iterative change rounds, each verified with automated Playwright checks.",
       "Self-hosted on Node.js with file-based storage and Git-backed data - no infrastructure cost.",
