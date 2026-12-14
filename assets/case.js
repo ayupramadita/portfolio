@@ -164,6 +164,15 @@
     "<h1>" + esc(p.title) + "</h1>" +
     '<p class="case-hero__sub">' + esc(p.subtitle) + "</p>" +
     '<div class="case-hero__roles">' + p.roles.map(roleChip).join("") + "</div>" +
+    /* Optional per-case action link (e.g. a live demo), shown as a pill button
+       next to an optional credential hint chip. */
+    (p.link && p.link.url
+      ? '<div class="case-hero__roles">' +
+        '<a class="btn btn--solid" href="' + esc(p.link.url) + '" target="_blank" rel="noopener">' +
+        esc(p.link.label || "Live demo") + "</a>" +
+        (p.link.hint ? '<span class="rolechip">' + esc(p.link.hint) + "</span>" : "") +
+        "</div>"
+      : "") +
     '<dl class="case-meta">' + p.meta.map(function (m) {
       return "<div><dt>" + esc(m[0]) + "</dt><dd>" + esc(m[1]) + "</dd></div>";
     }).join("") + "</dl>";

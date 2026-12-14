@@ -472,11 +472,16 @@ window.PORTFOLIO.pages = {
     title: "Plancope",
     subtitle: "Development progress tracker - self-initiated internal tool",
     roles: ["Product Design", "Development", "Quality Assurance"],
+    link: {
+      label: "Live demo",
+      url: "https://ayupramadita.github.io/plancope-app/",
+      hint: "demo / demo123",
+    },
     meta: [
       ["Client", "Internal tool (self-initiated)"],
       ["Period", "2026"],
-      ["Platform", "Web (Node.js)"],
-      ["Status", "Runs locally, used daily for personal operations"],
+      ["Platform", "Web (Google Apps Script)"],
+      ["Status", "Live - personal instance used daily, public demo with sample data"],
     ],
     intro: [
       "Plancope is a development-tracking dashboard I designed and built to replace the Excel spreadsheet I used to monitor software development progress. It keeps features, change requests, and fixes from every application in one place - with release targets, deploy dates, a status workflow, meeting records, and quick sticky notes - so status reporting no longer means juggling pivot tables.",
@@ -499,6 +504,7 @@ window.PORTFOLIO.pages = {
         h: "How it's built",
         list: [
           "Node.js + Express REST API with JSON file storage - no database setup, easy to self-host",
+          "Deployed on Google Apps Script - the same API surface ported 1:1, JSON data on Google Drive, always on with no server to maintain",
           "Vanilla JavaScript single-page app with hash routing - no build step, loads instantly",
           "Every rendered note goes through an HTML sanitizer, so the rich text editor can never inject markup",
           "ExcelJS powers the .xlsx import template and one-click export",
@@ -528,6 +534,7 @@ window.PORTFOLIO.pages = {
       "Kept Excel compatibility both ways - import the legacy data, export the tracker for stakeholders.",
       "Shipped through iterative change rounds, each verified with automated Playwright checks.",
       "Self-hosted on Node.js with file-based storage and Git-backed data - no infrastructure cost.",
+      "Runs live on Google Apps Script with a public demo on GitHub Pages, backed by automated API tests.",
     ],
     tools: ["Node.js", "Express", "Vanilla JavaScript", "ExcelJS", "Playwright", "Git"],
     next: "glabs",
